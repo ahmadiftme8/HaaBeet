@@ -17,7 +17,7 @@ const colorClasses: Record<BadgeColor, string> = {
 export function RadioOption({ color, children, className = '', ...props }: RadioOptionProps) {
   return (
     <label
-      className={`flex cursor-pointer items-center gap-xs rounded-full px-sm py-xs text-body-sm text-text-primary ${colorClasses[color]} ${className}`}
+      className={`flex cursor-pointer items-center gap-xs rounded-full px-sm py-xs text-body-sm text-text-on-accent ${colorClasses[color]} ${className}`}
     >
       <input type="radio" {...props} />
       {children}

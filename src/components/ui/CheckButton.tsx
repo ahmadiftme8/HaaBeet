@@ -15,7 +15,7 @@ export function CheckButton({
   let stateClasses: string;
 
   if (isCompleted) {
-    stateClasses = 'bg-accent-amber text-text-primary shadow-card';
+    stateClasses = 'bg-accent-amber text-text-on-accent shadow-card';
   } else if (isToday) {
     stateClasses = 'bg-brand-primary text-text-inverse shadow-card hover:shadow-raised';
   } else {

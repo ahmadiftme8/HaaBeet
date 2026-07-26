@@ -16,7 +16,7 @@ const variantClasses: Record<ButtonVariant, string> = {
     'bg-brand-primary font-bold text-text-inverse shadow-card enabled:hover:brightness-105',
   secondary:
     'border border-border-hairline bg-bg-surface text-text-primary enabled:hover:bg-bg-app',
-  danger: 'bg-red-600 font-bold text-text-inverse shadow-card',
+  danger: 'bg-danger font-bold text-text-inverse shadow-card',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

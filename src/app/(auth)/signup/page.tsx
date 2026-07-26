@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { authCredentialsSchema } from "@/lib/auth-schema";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -51,12 +52,16 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-form flex-col justify-center px-4 py-6 sm:px-6">
-      <h1 className="mb-4 text-xl font-semibold sm:mb-6 sm:text-2xl">Sign up</h1>
+    <main className="relative mx-auto flex min-h-screen w-full max-w-form flex-col justify-center px-4 py-6 sm:px-6">
+      <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+        <ThemeToggle compact />
+      </div>
+
+      <h1 className="mb-4 text-heading-lg text-text-primary sm:mb-6">Sign up</h1>
 
       <form onSubmit={handleSubmit} className="w-full space-y-4">
         <div>
-          <label htmlFor="username" className="mb-1 block text-sm font-medium">
+          <label htmlFor="username" className="mb-1 block text-body-sm font-medium text-text-primary">
             Username
           </label>
           <input
@@ -65,12 +70,12 @@ export default function SignupPage() {
             type="text"
             autoComplete="username"
             required
-            className="w-full rounded border border-slate-300 px-3 py-2"
+            className="min-h-11 w-full rounded-sm border border-border-hairline bg-bg-surface px-md py-sm text-body-md text-text-primary transition-base focus-ring"
           />
         </div>
 
         <div>
-          <label htmlFor="password" className="mb-1 block text-sm font-medium">
+          <label htmlFor="password" className="mb-1 block text-body-sm font-medium text-text-primary">
             Password
           </label>
           <input
@@ -79,12 +84,12 @@ export default function SignupPage() {
             type="password"
             autoComplete="new-password"
             required
-            className="w-full rounded border border-slate-300 px-3 py-2"
+            className="min-h-11 w-full rounded-sm border border-border-hairline bg-bg-surface px-md py-sm text-body-md text-text-primary transition-base focus-ring"
           />
         </div>
 
         {error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-body-sm text-danger">
             {error}
           </p>
         )}
@@ -92,15 +97,15 @@ export default function SignupPage() {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded bg-slate-900 px-4 py-2 text-white disabled:opacity-50"
+          className="min-h-11 w-full rounded-full bg-brand-primary px-lg py-sm text-body-sm font-bold text-text-inverse shadow-card transition-base enabled:hover:brightness-105 disabled:opacity-50 focus-ring"
         >
           {pending ? "Creating account…" : "Sign up"}
         </button>
       </form>
 
-      <p className="mt-4 text-sm text-slate-600">
+      <p className="mt-4 text-body-sm text-text-secondary">
         Already have an account?{" "}
-        <Link href="/login" className="underline">
+        <Link href="/login" className="text-brand-primary underline underline-offset-2">
           Log in
         </Link>
       </p>

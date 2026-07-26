@@ -100,7 +100,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
     <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-md">
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-brand-dark/40 transition-slow ${
+        className={`absolute inset-0 bg-bg-overlay transition-slow ${
           visible ? 'opacity-100' : 'opacity-0'
         }`}
         onClick={onClose}
@@ -112,21 +112,21 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`relative z-10 flex w-full max-h-[90dvh] max-w-form flex-col rounded-t-l bg-bg-surface p-md shadow-lg outline-none transition-slow md:rounded-l md:p-lg ${
+        className={`relative z-10 flex w-full max-h-[90dvh] max-w-form flex-col rounded-t-l bg-bg-surface p-md shadow-raised outline-none transition-slow md:rounded-l md:p-lg ${
           visible
             ? 'translate-y-0 opacity-100'
             : 'translate-y-full opacity-0 md:translate-y-4'
         }`}
       >
         <div className="mb-md flex items-start justify-between gap-sm">
-          <h2 id={titleId} className="text-heading-md text-primary">
+          <h2 id={titleId} className="text-heading-md text-text-primary">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm text-secondary transition-base hover:bg-bg-app hover:text-primary focus-ring md:size-9"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm text-text-secondary transition-base hover:bg-bg-app hover:text-text-primary focus-ring md:size-9"
           >
             <X aria-hidden="true" className="size-5" />
           </button>

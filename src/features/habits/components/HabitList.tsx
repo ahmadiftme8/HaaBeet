@@ -46,7 +46,7 @@ function HabitsErrorState({
 }) {
   return (
     <div className="flex flex-col items-center gap-md py-lg text-center md:py-xl" role="alert">
-      <p className="text-body-sm text-red-600">Couldn&apos;t load habits. {message}</p>
+      <p className="text-body-sm text-danger">Couldn&apos;t load habits. {message}</p>
       <Button onClick={onRetry} disabled={isRetrying}>
         {isRetrying ? 'Retrying…' : 'Try again'}
       </Button>
