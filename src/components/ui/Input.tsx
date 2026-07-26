@@ -9,13 +9,13 @@ export function Input({ label, error, id, className = '', disabled, ...props }: 
   const errorId = error && id ? `${id}-error` : undefined;
 
   const stateClasses = error
-    ? 'border-red-500 focus-visible:outline-red-500/50'
+    ? 'border-danger focus-visible:outline-danger/50'
     : 'border-border-hairline focus-ring';
 
   return (
     <div>
       {label && (
-        <label htmlFor={id} className="mb-xs block text-body-sm text-secondary">
+        <label htmlFor={id} className="mb-xs block text-body-sm text-text-secondary">
           {label}
         </label>
       )}
@@ -28,7 +28,7 @@ export function Input({ label, error, id, className = '', disabled, ...props }: 
         {...props}
       />
       {error && (
-        <p id={errorId} className="mt-xs text-body-sm text-brand-pink">
+        <p id={errorId} className="mt-xs text-body-sm text-danger">
           {error}
         </p>
       )}

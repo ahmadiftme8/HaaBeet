@@ -110,7 +110,7 @@ function CreateHabitForm({
       />
 
       <fieldset>
-        <legend className="mb-xs block text-body-sm text-secondary">Frequency</legend>
+        <legend className="mb-xs block text-body-sm text-text-secondary">Frequency</legend>
         <div className="flex flex-wrap gap-sm">
           <RadioOption
             name="frequencyType"
@@ -134,7 +134,7 @@ function CreateHabitForm({
       </fieldset>
 
       {createMutation.error && (
-        <p className="text-body-sm text-brand-pink">{createMutation.error.message}</p>
+        <p className="text-body-sm text-danger">{createMutation.error.message}</p>
       )}
 
       <Button type="submit" disabled={createMutation.isPending} className="w-full">
@@ -217,7 +217,7 @@ function EditHabitForm({
       />
 
       <fieldset>
-        <legend className="mb-xs block text-body-sm text-secondary">Frequency</legend>
+        <legend className="mb-xs block text-body-sm text-text-secondary">Frequency</legend>
         <div className="flex flex-wrap gap-sm">
           {(['DAILY', 'WEEKLY', 'CUSTOM'] as const).map((value) => (
             <RadioOption
@@ -235,7 +235,7 @@ function EditHabitForm({
       </fieldset>
 
       {updateMutation.error && (
-        <p className="text-body-sm text-brand-pink">{updateMutation.error.message}</p>
+        <p className="text-body-sm text-danger">{updateMutation.error.message}</p>
       )}
 
       <Button type="submit" disabled={updateMutation.isPending} className="w-full">

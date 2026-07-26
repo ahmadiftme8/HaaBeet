@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CalendarDays, Flame, Sparkles } from 'lucide-react';
 import { Button, Card } from '@/components/ui';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 const features = [
   {
@@ -48,6 +49,7 @@ export default function Home() {
           </Link>
 
           <nav className="flex items-center gap-xs sm:gap-sm" aria-label="Account">
+            <ThemeToggle compact className="mr-xs" />
             <Link href="/login" className={navLinkClass}>
               Log in
             </Link>

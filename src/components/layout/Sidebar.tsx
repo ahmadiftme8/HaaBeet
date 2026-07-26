@@ -6,6 +6,7 @@ import { signOut, useSession } from 'next-auth/react';
 import { LogOut } from 'lucide-react';
 
 import { appNavItems, isNavItemActive } from '@/components/layout/nav-items';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -64,8 +65,12 @@ export function Sidebar() {
         })}
       </nav>
 
-      {/* Profile */}
+      {/* Theme + Profile */}
       <div className="mt-auto border-t border-text-inverse/10 px-md py-md">
+        <div className="mb-md">
+          <p className="mb-xs px-0.5 text-body-sm text-text-inverse/60">Theme</p>
+          <ThemeToggle variant="inverse" className="w-full" />
+        </div>
         <div className="flex items-center gap-sm">
           <span
             aria-hidden="true"

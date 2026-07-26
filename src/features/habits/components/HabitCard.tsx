@@ -88,7 +88,7 @@ export function HabitCard({ habit }: HabitCardProps) {
   );
 
   const checkClassName = status.isCompleted
-    ? 'bg-accent-amber text-text-primary shadow-card hover:brightness-105'
+    ? 'bg-accent-amber text-text-on-accent shadow-card hover:brightness-105'
     : status.isToday
       ? ''
       : 'border border-border-hairline bg-bg-app text-text-secondary hover:bg-bg-app hover:brightness-100';
