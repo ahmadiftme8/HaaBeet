@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui';
 import { HabitFormModal } from '@/features/habits/components/HabitFormModal';
 import { HabitsList } from '@/features/habits/components/HabitList';
+import { PomodoroWidget } from '@/features/pomodoro';
 
 function formatTodayLabel() {
   return new Intl.DateTimeFormat('en-US', {
@@ -40,6 +41,13 @@ export default function DashboardPage() {
           New Habit
         </Button>
       </div>
+
+      {/* Focus timer widget */}
+      <section className="mt-6" aria-label="Focus timer">
+        <div className="mx-auto max-w-md md:mx-0 md:max-w-sm lg:max-w-md">
+          <PomodoroWidget />
+        </div>
+      </section>
 
       {/* Habit grid — HabitCard and grid layout handled in HabitsList */}
       <div className="mt-6">
