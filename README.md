@@ -21,6 +21,7 @@ HaaBeet is a full-stack habit tracker built to help people build routines and ke
 - **Habit CRUD** — create, update, and delete habits tied to the signed-in user
 - **Daily & weekly frequency** — schedule habits on a daily or weekly rhythm
 - **Streak tracking** — consistency tracked over time with a visual calendar
+- **Focus timer widget** — pomodoro timer on the dashboard with fullscreen mode on mobile and desktop
 - **Responsive design** — usable on desktop and mobile without a separate app shell
 
 ## Getting Started
@@ -57,7 +58,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 Features intentionally deferred for a later iteration:
 
 - Full contribution-style heatmap view
-- Focus timer widget
 - Sidebar dashboard navigation
 - Social / circles features (partially reflected in the schema already)
 
