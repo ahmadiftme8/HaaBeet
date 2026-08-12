@@ -1,0 +1,139 @@
+'use client';
+
+import { useCallback, useState } from 'react';
+
+import { ReviewCard, type ReviewCardProps } from '@/components/ui/ReviewCard';
+import { ReviewPagination } from '@/components/ui/ReviewPagination';
+
+const REVIEWS: ReviewCardProps[] = [
+  {
+    name: 'Fateme Ahmadi',
+    role: 'A Designer And',
+    quote:
+      'Set habits on a daily or weekly rhythm that fits your life. Set habits on a daily or weekly rhythm that fits your life.',
+    avatarSrc: '/images/marketing/review-avatar-placeholder.png',
+  },
+  {
+    name: 'Alex Rivera',
+    role: 'Product Manager',
+    quote:
+      'HaaBeet keeps my routines visible without the noise. The widgets make it easy to stay consistent every week.',
+    avatarSrc: '/images/marketing/review-avatar-placeholder.png',
+  },
+  {
+    name: 'Sam Chen',
+    role: 'Software Engineer',
+    quote:
+      'I finally have one calm place for habits and focus. Simple, thoughtful, and actually pleasant to open every day.',
+    avatarSrc: '/images/marketing/review-avatar-placeholder.png',
+  },
+  {
+    name: 'Jordan Lee',
+    role: 'Creative Director',
+    quote:
+      'The rhythm-based planning fits how I work. It feels designed for real life, not just another checklist app.',
+    avatarSrc: '/images/marketing/review-avatar-placeholder.png',
+  },
+  {
+    name: 'Morgan Blake',
+    role: 'Founder',
+    quote:
+      'Our team uses HaaBeet to build shared accountability. Clean UI, flexible widgets, and zero clutter.',
+    avatarSrc: '/images/marketing/review-avatar-placeholder.png',
+  },
+];
+
+interface ReviewsSectionProps {
+  className?: string;
+  reviews?: ReviewCardProps[];
+}
+
+function ReviewNavButton({
+  direction,
+  onClick,
+  label,
+}: {
+  direction: 'prev' | 'next';
+  onClick: () => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="hidden shrink-0 items-center justify-center transition-base focus-ring hover:opacity-80 sm:inline-flex"
+    >
+      <span
+        className={`relative size-[clamp(3rem,5.375vw,5.375rem)] ${direction === 'next' ? 'scale-x-[-1]' : ''}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- Figma-exported SVG */}
+        <img
+          src="/images/marketing/review-nav-arrow.svg"
+          alt=""
+          className="absolute inset-0 size-full"
+        />
+      </span>
+    </button>
+  );
+}
+
+export function ReviewsSection({
+  className = '',
+  reviews = REVIEWS,
+}: ReviewsSectionProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const reviewCount = reviews.length;
+  const activeReview = reviews[activeIndex];
+
+  const goTo = useCallback(
+    (index: number) => {
+      if (reviewCount === 0) return;
+      const nextIndex = ((index % reviewCount) + reviewCount) % reviewCount;
+      setActiveIndex(nextIndex);
+    },
+    [reviewCount],
+  );
+
+  const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
+  const goNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
+
+  if (!activeReview) {
+    return null;
+  }
+
+  return (
+    <section
+      aria-label="Customer reviews"
+      className={`bg-bg-app ${className}`}
+    >
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-[clamp(1.5rem,2.2vw,2.1875rem)] px-md pb-[clamp(2.5rem,7vw,5rem)] pt-[clamp(2rem,2.8vw,2.8125rem)] md:px-lg lg:px-xl">
+        <header className="text-center capitalize">
+          <p className="font-mono text-[clamp(1.125rem,1.5vw,1.5rem)] font-normal leading-normal text-brand-primary">
+            What People Says About
+          </p>
+          <p className="font-mono text-[clamp(1.625rem,2.125vw,2.125rem)] font-bold leading-normal text-brand-primary">
+            HaaBeet
+          </p>
+        </header>
+
+        <div className="flex w-full min-w-0 items-center justify-center gap-[clamp(0.375rem,0.56vw,0.5625rem)]">
+          <ReviewNavButton direction="prev" onClick={goPrev} label="Previous review" />
+
+          <div className="min-w-0 w-full max-w-[min(100%,clamp(18rem,52vw,45rem))]">
+            <ReviewCard {...activeReview} />
+          </div>
+
+          <ReviewNavButton direction="next" onClick={goNext} label="Next review" />
+        </div>
+
+        <ReviewPagination
+          count={reviewCount}
+          activeIndex={activeIndex}
+          onSelect={goTo}
+          aria-label="Choose a review"
+        />
+      </div>
+    </section>
+  );
+}
