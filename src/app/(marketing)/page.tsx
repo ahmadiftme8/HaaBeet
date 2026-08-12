@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { BrandImageSection } from '@/components/layout/BrandImageSection';
+import { HabitsWidgetsSection } from '@/components/layout/HabitsWidgetsSection';
 import { Hero } from '@/components/layout/Hero';
 import { WidgetsSection } from '@/components/layout/WidgetsSection';
 import { Button } from '@/components/ui';
@@ -21,6 +22,8 @@ export default function Home() {
         <BrandImageSection />
 
         <WidgetsSection />
+
+        <HabitsWidgetsSection />
 
         {/* CTA band */}
         <section className="bg-bg-inverse px-4 py-xl md:px-6 lg:px-8">
