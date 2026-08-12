@@ -1,8 +1,8 @@
 import { Loader2 } from 'lucide-react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'danger';
-type ButtonSize = 'sm' | 'md';
+type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'ghost' | 'danger';
+type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -16,16 +16,30 @@ const variantClasses: Record<ButtonVariant, string> = {
     'bg-brand-primary font-bold text-text-inverse shadow-card enabled:hover:brightness-105',
   secondary:
     'border border-border-hairline bg-bg-surface text-text-primary enabled:hover:bg-bg-app',
+  accent: 'bg-accent-coral font-bold text-text-on-accent enabled:hover:brightness-105',
+  ghost:
+    'border-2 border-brand-primary bg-transparent font-bold text-brand-primary enabled:hover:brightness-105',
   danger: 'bg-danger font-bold text-text-inverse shadow-card',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'min-h-11 px-lg py-xs text-body-sm md:min-h-0',
   md: 'min-h-11 px-xl py-sm text-body-sm md:min-h-0',
+  /* Figma Button/lg — square corners, Label/Larg (Amazon Ember Mono Bold) */
+  lg: 'min-h-0 px-lg py-xs font-mono text-label-lg',
 };
 
-const interactionClasses =
-  'inline-flex items-center justify-center gap-xs rounded-full transition-base focus-ring enabled:hover:scale-[1.02] active:scale-95 disabled:pointer-events-none disabled:opacity-50';
+const interactionClasses: Record<ButtonSize, string> = {
+  sm: 'rounded-full enabled:hover:scale-[1.02] active:scale-95',
+  md: 'rounded-full enabled:hover:scale-[1.02] active:scale-95',
+  lg: 'rounded-none enabled:hover:brightness-110 active:brightness-110',
+};
+
+const lgVariantClasses: Partial<Record<ButtonVariant, string>> = {
+  primary: 'bg-brand-primary text-text-on-accent shadow-none',
+  accent: 'bg-accent-coral text-text-on-accent shadow-none',
+  ghost: 'border-2 border-brand-primary bg-transparent text-brand-primary shadow-none',
+};
 
 export function Button({
   variant = 'primary',
@@ -38,11 +52,16 @@ export function Button({
   ...props
 }: ButtonProps) {
   const isDisabled = disabled || loading;
+  const isLg = size === 'lg';
+  const resolvedVariant =
+    isLg && lgVariantClasses[variant]
+      ? lgVariantClasses[variant]
+      : variantClasses[variant];
 
   return (
     <button
       type={type}
-      className={`${interactionClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-xs transition-base focus-ring disabled:pointer-events-none disabled:opacity-50 ${interactionClasses[size]} ${resolvedVariant} ${sizeClasses[size]} ${className}`}
       {...props}
       disabled={isDisabled}
       aria-busy={loading ? true : undefined}
