@@ -25,8 +25,8 @@ const variantClasses: Record<ButtonVariant, string> = {
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'min-h-11 px-lg py-xs text-body-sm md:min-h-0',
   md: 'min-h-11 px-xl py-sm text-body-sm md:min-h-0',
-  /* Figma Button/lg — square corners, Label/Larg (Amazon Ember Mono Bold) */
-  lg: 'min-h-0 px-lg py-xs font-mono text-label-lg',
+  /* Figma Button-primary/secondary md on mobile; Button/lg from md up */
+  lg: 'min-h-0 px-xs py-xs text-body-lg font-semibold md:px-lg md:font-mono md:text-label-lg md:font-bold',
 };
 
 const interactionClasses: Record<ButtonSize, string> = {

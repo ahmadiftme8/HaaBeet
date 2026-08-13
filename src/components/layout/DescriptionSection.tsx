@@ -24,13 +24,10 @@ interface DescriptionSectionProps {
 
 export function DescriptionSection({ className = '' }: DescriptionSectionProps) {
   return (
-    <section
-      aria-label="Key features"
-      className={`hidden w-full md:block ${className}`}
-    >
-      <ul className="grid min-w-0 grid-cols-3 gap-xs sm:gap-sm lg:gap-md">
+    <section aria-label="Key features" className={`w-full ${className}`}>
+      <ul className="flex min-w-0 flex-col items-center gap-md md:grid md:grid-cols-3 md:gap-sm lg:gap-md">
         {DESCRIPTION_ITEMS.map(({ number, title, description }) => (
-          <li key={number} className="min-w-0">
+          <li key={number} className="w-full min-w-0 max-w-[350px] md:max-w-none">
             <DescriptionCard
               number={number}
               title={title}

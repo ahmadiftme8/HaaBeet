@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import { ReviewCard, type ReviewCardProps } from '@/components/ui/ReviewCard';
 import { ReviewPagination } from '@/components/ui/ReviewPagination';
@@ -43,6 +43,9 @@ const REVIEWS: ReviewCardProps[] = [
   },
 ];
 
+const scrollerClassName =
+  'flex w-full snap-x snap-mandatory gap-md overflow-x-auto overscroll-x-contain pb-xs [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+
 interface ReviewsSectionProps {
   className?: string;
   reviews?: ReviewCardProps[];
@@ -62,7 +65,7 @@ function ReviewNavButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="hidden shrink-0 items-center justify-center transition-base focus-ring hover:opacity-80 sm:inline-flex"
+      className="hidden shrink-0 items-center justify-center transition-base focus-ring hover:opacity-80 md:inline-flex"
     >
       <span
         className={`relative size-[clamp(3rem,5.375vw,5.375rem)] ${direction === 'next' ? 'scale-x-[-1]' : ''}`}
@@ -83,6 +86,7 @@ export function ReviewsSection({
   reviews = REVIEWS,
 }: ReviewsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const reviewCount = reviews.length;
   const activeReview = reviews[activeIndex];
 
@@ -98,6 +102,37 @@ export function ReviewsSection({
   const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
   const goNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
 
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      goTo(index);
+      const scroller = scrollerRef.current;
+      const card = scroller?.children[index] as HTMLElement | undefined;
+      card?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    },
+    [goTo],
+  );
+
+  const handleScrollerScroll = useCallback(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    const midpoint = scroller.scrollLeft + scroller.clientWidth / 2;
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+
+    Array.from(scroller.children).forEach((child, index) => {
+      const el = child as HTMLElement;
+      const center = el.offsetLeft + el.offsetWidth / 2;
+      const distance = Math.abs(center - midpoint);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setActiveIndex(closestIndex);
+  }, []);
+
   if (!activeReview) {
     return null;
   }
@@ -107,17 +142,27 @@ export function ReviewsSection({
       aria-label="Customer reviews"
       className={`bg-bg-app ${className}`}
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-[clamp(1.5rem,2.2vw,2.1875rem)] px-md pb-[clamp(2.5rem,7vw,5rem)] pt-[clamp(2rem,2.8vw,2.8125rem)] md:px-lg lg:px-xl">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-lg px-md pb-xl pt-lg md:gap-[clamp(1.5rem,2.2vw,2.1875rem)] md:px-lg md:pb-[clamp(2.5rem,7vw,5rem)] md:pt-[clamp(2rem,2.8vw,2.8125rem)] lg:px-xl">
         <header className="text-center capitalize">
-          <p className="font-mono text-[clamp(1.125rem,1.5vw,1.5rem)] font-normal leading-normal text-brand-primary">
+          <p className="font-mono text-heading-md font-normal leading-normal text-brand-primary md:text-[clamp(1.125rem,1.5vw,1.5rem)]">
             What People Says About
           </p>
-          <p className="font-mono text-[clamp(1.625rem,2.125vw,2.125rem)] font-bold leading-normal text-brand-primary">
+          <p className="font-mono text-heading-md font-bold leading-normal text-brand-primary md:text-[clamp(1.625rem,2.125vw,2.125rem)]">
             HaaBeet
           </p>
         </header>
 
-        <div className="flex w-full min-w-0 items-center justify-center gap-[clamp(0.375rem,0.56vw,0.5625rem)]">
+        <div className={`${scrollerClassName} md:hidden`} ref={scrollerRef} onScroll={handleScrollerScroll}>
+          {reviews.map((review) => (
+            <ReviewCard
+              key={review.name}
+              {...review}
+              className="w-[min(363px,calc(100vw-3rem))] shrink-0 snap-center"
+            />
+          ))}
+        </div>
+
+        <div className="hidden w-full min-w-0 items-center justify-center gap-[clamp(0.375rem,0.56vw,0.5625rem)] md:flex">
           <ReviewNavButton direction="prev" onClick={goPrev} label="Previous review" />
 
           <div className="min-w-0 w-full max-w-[min(100%,clamp(18rem,52vw,45rem))]">
@@ -127,12 +172,22 @@ export function ReviewsSection({
           <ReviewNavButton direction="next" onClick={goNext} label="Next review" />
         </div>
 
-        <ReviewPagination
-          count={reviewCount}
-          activeIndex={activeIndex}
-          onSelect={goTo}
-          aria-label="Choose a review"
-        />
+        <div className="md:hidden">
+          <ReviewPagination
+            count={reviewCount}
+            activeIndex={activeIndex}
+            onSelect={scrollToIndex}
+            aria-label="Choose a review"
+          />
+        </div>
+        <div className="hidden md:block">
+          <ReviewPagination
+            count={reviewCount}
+            activeIndex={activeIndex}
+            onSelect={goTo}
+            aria-label="Choose a review"
+          />
+        </div>
       </div>
     </section>
   );

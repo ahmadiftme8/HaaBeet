@@ -16,7 +16,7 @@ function CornerMarker({ className }: { className: string }) {
 
 function HeroLogo() {
   return (
-    <div className="mx-auto flex w-[52%] min-w-0 max-w-xs flex-col items-center gap-xs sm:w-[58%] md:max-w-sm">
+    <div className="mx-auto flex w-[52%] min-w-0 max-w-xs flex-col items-center gap-xs md:w-[58%] md:max-w-sm">
       {/* eslint-disable-next-line @next/next/no-img-element -- Figma-exported SVG */}
       <img
         src="/images/hero/logo-character.svg"
@@ -46,17 +46,17 @@ export function Hero() {
           <CornerMarker className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
           <CornerMarker className="bottom-0 right-0 translate-x-1/2 translate-y-1/2" />
 
-          <div className="relative border border-dashed border-text-primary bg-accent-teal px-md py-lg sm:px-lg sm:py-xl">
-            <div className="-mt-md mb-md flex justify-center sm:-mt-lg sm:mb-lg">
+          <div className="relative border border-dashed border-text-primary bg-accent-teal px-md py-lg md:px-lg md:py-xl">
+            <div className="-mt-md mb-md flex justify-center md:-mt-lg md:mb-lg">
               <HeroLogo />
             </div>
 
-            <div className="mx-auto flex w-full max-w-prose flex-col items-center gap-md text-center sm:gap-lg">
-              <div className="flex flex-col gap-xs sm:gap-sm">
-                <h1 className="text-heading-md text-text-primary sm:text-heading-lg">
+            <div className="mx-auto flex w-full max-w-prose flex-col items-center gap-md text-center md:gap-lg">
+              <div className="flex flex-col gap-xs md:gap-sm">
+                <h1 className="text-heading-md text-text-primary md:text-heading-lg">
                   Build habits that stick
                 </h1>
-                <p className="text-body-sm-mono text-text-primary sm:text-body-lg-mono">
+                <p className="text-body-sm-mono text-text-primary md:text-body-lg-mono">
                   HaaBeet is a simple habit tracker that helps you build routines,
                   keep your streaks alive, and stay consistent .
                 </p>
@@ -91,10 +91,10 @@ export function Hero() {
           src="/images/hero/pinhead-pipe.svg"
           alt=""
           aria-hidden="true"
-          className="aspect-square w-[14%] min-w-0 max-w-xs"
+          className="aspect-square size-[75px] md:h-auto md:w-[14%] md:min-w-0 md:max-w-xs"
         />
 
-        <DescriptionSection className="mt-md max-w-xl lg:max-w-2xl sm:mt-lg md:mt-xl" />
+        <DescriptionSection className="mt-md w-full max-w-xl lg:max-w-2xl md:mt-xl" />
       </div>
     </>
   );

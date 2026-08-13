@@ -14,12 +14,12 @@ function FooterSeparator() {
 
 export function Footer() {
   return (
-    <footer className="bg-bg-app px-md pb-[clamp(2.5rem,6vw,4rem)] pt-[clamp(4rem,10vw,8.4375rem)]">
+    <footer className="bg-bg-app px-md pb-xl pt-2xl md:pb-[clamp(2.5rem,6vw,4rem)] md:pt-[clamp(4rem,10vw,8.4375rem)]">
       <div className="mx-auto flex w-full max-w-[749px] flex-col items-center">
         <Link
           href="/"
           aria-label="HaaBeet home"
-          className="block w-full max-w-[min(100%,749px)] transition-base focus-ring"
+          className="block w-full max-w-[min(100%,25.125rem)] transition-base focus-ring md:max-w-[min(100%,749px)]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- Figma-exported brand wordmark */}
           <img
@@ -35,7 +35,7 @@ export function Footer() {
 
         <nav
           aria-label="Footer"
-          className="mt-[clamp(2.5rem,5vw,4.5rem)] flex max-w-full flex-wrap items-center justify-center gap-x-[clamp(1.25rem,3vw,2.625rem)] gap-y-sm font-mono text-body-lg-mono"
+          className="mt-lg flex max-w-full flex-wrap items-center justify-center gap-x-xs gap-y-sm font-mono text-body-sm-mono md:mt-[clamp(2.5rem,5vw,4.5rem)] md:gap-x-[clamp(1.25rem,3vw,2.625rem)] md:text-body-lg-mono"
         >
           {footerNavItems.map((item, index) => (
             <Fragment key={item.href}>
@@ -50,7 +50,7 @@ export function Footer() {
           ))}
         </nav>
 
-        <p className="mt-[clamp(3rem,12vw,13.4375rem)] text-center text-body-sm text-brand-primary">
+        <p className="mt-2xl text-center text-body-sm text-brand-primary md:mt-[clamp(3rem,12vw,13.4375rem)]">
           All Rights Reserved For the Creator Of @HaaBeet 2026
         </p>
       </div>

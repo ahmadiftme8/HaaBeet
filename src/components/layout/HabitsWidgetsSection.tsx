@@ -28,17 +28,17 @@ export function HabitsWidgetsSection({ className = '' }: HabitsWidgetsSectionPro
         />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-md py-[clamp(2.5rem,7vw,5rem)] md:px-lg lg:px-xl">
-        <div className="mx-auto flex w-full max-w-[min(100%,clamp(20rem,67vw,53.9375rem))] flex-col gap-[clamp(0.5rem,1.5vw,0.875rem)]">
-          <div className="flex min-w-0 flex-col gap-[clamp(0.375rem,1vw,0.4375rem)]">
+      <div className="relative mx-auto w-full max-w-7xl px-md py-xl md:px-lg md:py-[clamp(2.5rem,7vw,5rem)] lg:px-xl">
+        <div className="mx-auto flex w-full max-w-[min(100%,clamp(20rem,67vw,53.9375rem))] flex-col gap-sm md:gap-[clamp(0.5rem,1.5vw,0.875rem)]">
+          <div className="flex min-w-0 flex-col gap-xs md:gap-[clamp(0.375rem,1vw,0.4375rem)]">
             <div className="flex flex-col">
               <span
                 aria-hidden="true"
-                className="-mb-[clamp(0.375rem,1.2vw,0.625rem)] font-display text-[clamp(3.25rem,7.5vw,6.25rem)] leading-none text-text-primary"
+                className="-mb-xs font-display text-display-section leading-none text-text-primary md:-mb-[clamp(0.375rem,1.2vw,0.625rem)] md:text-[clamp(3.25rem,7.5vw,6.25rem)]"
               >
                 05
               </span>
-              <h2 className="text-[clamp(1.375rem,2.2vw,2rem)] font-bold leading-tight text-text-primary">
+              <h2 className="text-heading-lg font-bold leading-tight text-text-primary md:text-[clamp(1.375rem,2.2vw,2rem)]">
                 So Many Useful Widgets
               </h2>
             </div>
@@ -58,7 +58,7 @@ export function HabitsWidgetsSection({ className = '' }: HabitsWidgetsSectionPro
             />
           </div>
 
-          <div className="flex justify-center pt-[clamp(0.75rem,2vw,1.5rem)]">
+          <div className="flex justify-center pt-md md:pt-[clamp(0.75rem,2vw,1.5rem)]">
             <Button
               type="button"
               size="lg"

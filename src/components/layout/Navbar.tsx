@@ -1,13 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { Menu } from 'lucide-react';
+import { useState } from 'react';
 
 import {
   isMarketingNavItemActive,
   marketingNavItems,
   type MarketingNavItem,
 } from '@/components/layout/marketing-nav-items';
+import { Button, Modal } from '@/components/ui';
 
 function NavIcon({ src }: { src: string }) {
   return (
@@ -54,26 +57,84 @@ function NavbarItem({
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const loginItem = marketingNavItems.find((item) => item.href === '/login');
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex w-full justify-center bg-bg-app pt-[59px]">
-        <nav
-          aria-label="Main"
-          className="flex items-center justify-center border-b-2 border-text-secondary"
-        >
-          {marketingNavItems.map((item, index) => (
-            <NavbarItem
-              key={item.label}
-              item={item}
-              isActive={isMarketingNavItemActive(pathname, item)}
-              isLast={index === marketingNavItems.length - 1}
-            />
-          ))}
-        </nav>
+      <header className="fixed inset-x-0 top-0 z-50 bg-bg-app">
+        <div className="flex items-center justify-between px-xl py-lg md:hidden">
+          {loginItem ? (
+            <Button
+              type="button"
+              size="lg"
+              variant="accent"
+              onClick={() => router.push(loginItem.href)}
+            >
+              {loginItem.label}
+            </Button>
+          ) : null}
+
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="marketing-mobile-menu"
+            onClick={() => setMenuOpen(true)}
+            className="inline-flex size-8 items-center justify-center text-text-primary transition-base focus-ring"
+          >
+            <Menu aria-hidden="true" className="size-8" />
+          </button>
+        </div>
+
+        <div className="hidden w-full justify-center pt-[59px] md:flex">
+          <nav
+            aria-label="Main"
+            className="flex items-center justify-center border-b-2 border-text-secondary"
+          >
+            {marketingNavItems.map((item, index) => (
+              <NavbarItem
+                key={item.label}
+                item={item}
+                isActive={isMarketingNavItemActive(pathname, item)}
+                isLast={index === marketingNavItems.length - 1}
+              />
+            ))}
+          </nav>
+        </div>
       </header>
-      {/* Offset fixed header: pt-[59px] + nav h-[41px] */}
-      <div aria-hidden="true" className="h-[100px] shrink-0" />
+      <div aria-hidden="true" className="h-20 shrink-0 md:h-[100px]" />
+
+      <Modal
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        title="Menu"
+      >
+        <nav id="marketing-mobile-menu" aria-label="Main">
+          <ul className="flex flex-col gap-sm">
+            {marketingNavItems.map((item) => {
+              const isActive = isMarketingNavItemActive(pathname, item);
+              return (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex min-h-11 items-center px-sm text-body-lg-mono transition-base focus-ring ${
+                      isActive
+                        ? 'font-bold text-accent-coral'
+                        : 'text-text-primary hover:text-brand-primary'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </Modal>
     </>
   );
 }
