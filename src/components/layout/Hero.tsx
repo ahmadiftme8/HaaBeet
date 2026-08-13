@@ -9,7 +9,7 @@ function CornerMarker({ className }: { className: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`absolute size-md border border-text-primary bg-bg-app ${className}`}
+      className={`absolute z-10 size-md border border-text-primary bg-bg-app ${className}`}
     />
   );
 }
@@ -40,18 +40,13 @@ export function Hero() {
   return (
     <>
       <section className="flex justify-center px-md py-lg md:py-xl">
-        <div className="relative w-full max-w-xl lg:max-w-2xl">
-          <CornerMarker className="left-0 top-0 -translate-x-1/2 -translate-y-1/2" />
-          <CornerMarker className="right-0 top-0 translate-x-1/2 -translate-y-1/2" />
-          <CornerMarker className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
-          <CornerMarker className="bottom-0 right-0 translate-x-1/2 translate-y-1/2" />
-
-          <div className="relative border border-dashed border-text-primary bg-accent-teal px-md py-lg md:px-lg md:py-xl">
-            <div className="-mt-md mb-md flex justify-center md:-mt-lg md:mb-lg">
+        <div className="relative w-full max-w-xl md:max-w-2xl lg:max-w-3xl xl:max-w-[56rem] 2xl:max-w-[64rem]">
+          <div className="relative z-0 mx-auto flex w-[75%] min-w-0 min-[400px]:w-[350px] min-h-[min(65dvh,480px)] flex-col justify-center border border-dashed border-text-primary bg-accent-teal px-md py-lg md:min-h-0 md:w-full md:px-lg md:py-xl">
+            <div className="-mt-xl mb-md flex justify-center md:-mt-2xl md:mb-lg">
               <HeroLogo />
             </div>
 
-            <div className="mx-auto flex w-full max-w-prose flex-col items-center gap-md text-center md:gap-lg">
+            <div className="mx-auto flex w-full max-w-prose flex-col items-center gap-md text-center">
               <div className="flex flex-col gap-xs md:gap-sm">
                 <h1 className="text-heading-md text-text-primary md:text-heading-lg">
                   Build habits that stick
@@ -81,6 +76,11 @@ export function Hero() {
                 </Button>
               </div>
             </div>
+
+            <CornerMarker className="left-0 top-0 -translate-x-1/2 -translate-y-1/2" />
+            <CornerMarker className="right-0 top-0 translate-x-1/2 -translate-y-1/2" />
+            <CornerMarker className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
+            <CornerMarker className="bottom-0 right-0 translate-x-1/2 translate-y-1/2" />
           </div>
         </div>
       </section>
@@ -91,7 +91,7 @@ export function Hero() {
           src="/images/hero/pinhead-pipe.svg"
           alt=""
           aria-hidden="true"
-          className="aspect-square size-[75px] md:h-auto md:w-[14%] md:min-w-0 md:max-w-xs"
+          className="aspect-square size-[75px] md:h-auto md:w-[14%] md:min-w-0 md:max-w-20"
         />
 
         <DescriptionSection className="mt-md w-full max-w-xl lg:max-w-2xl md:mt-xl" />
