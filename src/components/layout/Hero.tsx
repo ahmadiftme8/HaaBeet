@@ -94,7 +94,7 @@ export function Hero() {
           className="aspect-square size-[75px] md:h-auto md:w-[14%] md:min-w-0 md:max-w-20"
         />
 
-        <DescriptionSection className="mt-md w-full max-w-xl lg:max-w-2xl md:mt-xl" />
+        <DescriptionSection className="mt-md w-full max-w-xl md:max-w-2xl lg:max-w-3xl xl:max-w-[56rem] 2xl:max-w-[64rem] md:mt-xl" />
       </div>
     </>
   );

@@ -21,7 +21,7 @@ export function WidgetsSection({ className = '' }: WidgetsSectionProps) {
       </div>
 
       <div className="relative mx-auto w-full max-w-7xl px-md py-xl md:px-lg md:py-[clamp(2.5rem,7vw,5rem)] lg:px-xl">
-        <div className="flex min-w-0 w-full flex-col-reverse items-center gap-lg md:grid md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] md:items-center md:gap-xl lg:gap-2xl">
+        <div className="mx-auto flex min-w-0 w-full max-w-[min(100%,clamp(20rem,67vw,53.9375rem))] flex-col-reverse items-center gap-lg md:max-w-none md:grid md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] md:items-center md:gap-xl lg:gap-2xl">
           <div className="min-w-0 w-full">
             <div className="relative mx-auto aspect-[702/392] w-full max-w-[min(100%,clamp(20rem,52vw,43.875rem))] md:mx-0">
               {/* eslint-disable-next-line @next/next/no-img-element -- Figma-exported PNG */}
@@ -35,7 +35,7 @@ export function WidgetsSection({ className = '' }: WidgetsSectionProps) {
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-xs md:-mt-[clamp(0.75rem,2.5vw,3.5rem)] lg:gap-sm">
+          <div className="flex min-w-0 w-full flex-col gap-xs md:-mt-[clamp(0.75rem,2.5vw,3.5rem)] lg:gap-sm">
             <span
               aria-hidden="true"
               className="font-display text-display-section leading-none text-text-primary md:text-[clamp(3.25rem,7.5vw,6.25rem)]"
