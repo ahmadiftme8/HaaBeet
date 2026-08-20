@@ -8,7 +8,7 @@ export interface ReviewCardProps {
 }
 
 const cornerClass =
-  'pointer-events-none absolute size-[0.9375rem] border border-text-primary bg-bg-app md:size-[clamp(0.6875rem,0.94vw,0.9375rem)]';
+  'pointer-events-none absolute z-10 size-[0.9375rem] border border-text-primary bg-bg-app md:size-[clamp(0.6875rem,0.94vw,0.9375rem)]';
 
 export function ReviewCard({
   name,

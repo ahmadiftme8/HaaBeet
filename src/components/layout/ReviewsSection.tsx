@@ -43,8 +43,9 @@ const REVIEWS: ReviewCardProps[] = [
   },
 ];
 
+/* 9px inset = 15px corner square overhang (8px) + 1px border, so overflow-x does not clip ticks */
 const scrollerClassName =
-  'flex w-full snap-x snap-mandatory gap-md overflow-x-auto overscroll-x-contain pb-xs [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+  'flex w-full snap-x snap-mandatory gap-[-1px] overflow-x-auto overscroll-x-contain scroll-px-[9px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-[9px] px-[9px] py-[9px]';
 
 interface ReviewsSectionProps {
   className?: string;
@@ -107,7 +108,7 @@ export function ReviewsSection({
       goTo(index);
       const scroller = scrollerRef.current;
       const card = scroller?.children[index] as HTMLElement | undefined;
-      card?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      card?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
     },
     [goTo],
   );
@@ -116,14 +117,13 @@ export function ReviewsSection({
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    const midpoint = scroller.scrollLeft + scroller.clientWidth / 2;
+    const start = scroller.scrollLeft;
     let closestIndex = 0;
     let closestDistance = Number.POSITIVE_INFINITY;
 
     Array.from(scroller.children).forEach((child, index) => {
       const el = child as HTMLElement;
-      const center = el.offsetLeft + el.offsetWidth / 2;
-      const distance = Math.abs(center - midpoint);
+      const distance = Math.abs(el.offsetLeft - start);
       if (distance < closestDistance) {
         closestDistance = distance;
         closestIndex = index;
@@ -153,12 +153,17 @@ export function ReviewsSection({
         </header>
 
         <div className={`${scrollerClassName} md:hidden`} ref={scrollerRef} onScroll={handleScrollerScroll}>
-          {reviews.map((review) => (
-            <ReviewCard
+          {reviews.map((review, index) => (
+            <div
               key={review.name}
-              {...review}
-              className="w-[min(363px,calc(100vw-3rem))] shrink-0 snap-center"
-            />
+              className="relative shrink-0 snap-start"
+              style={{ zIndex: reviewCount - index }}
+            >
+              <ReviewCard
+                {...review}
+                className="w-[min(363px,calc(100vw-3rem))] overflow-visible"
+              />
+            </div>
           ))}
         </div>
 
